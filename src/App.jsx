@@ -7,6 +7,9 @@ function App() {
   const [input, setinput] = useState('');
   const [Item, setItem] = useState([]);
   const [dltInput, setdltInput] = useState('');
+  
+  const [OldItems, setOldItems] = useState('');
+  const [NewItems, setNewItems] = useState('');
 
    const addItem = () => {
         if(input.trim() == "") return;
@@ -25,6 +28,18 @@ function App() {
         setdltInput("");
         alert("Deleted");
     }
+
+    const updateItem = () => {
+        if(OldItems.trim() == "" || NewItems.trim() == "") return;
+        if(!Item.includes(OldItems)) {
+            alert("Not found");
+            return;
+        };
+        setItem(Item.map((item) => item === OldItems ? NewItems : item));
+        setOldItems("");
+        setNewItems("");
+        alert("Updated");
+    }
   
   return (
     
@@ -36,6 +51,7 @@ function App() {
       <input type="text" value={input} onChange={(e)=>setinput(e.target.value)}/>
       <button onClick={addItem}>Add</button>
 
+      <h1>My List</h1>
       <ul>
         {Item.map((item, index)=>{
           return <li key={index}>{item}</li>
@@ -45,7 +61,9 @@ function App() {
       <input type="text" placeholder='Enter name to delete' value={dltInput} onChange={(e)=>setdltInput(e.target.value)}/>
       <button onClick={() => deleteItem(dltInput)}>Delete</button>
 
-     
+      <input type="text" placeholder='Enter Old item' value={OldItems} onChange={(e)=>setOldItems(e.target.value)}/>
+      <input type="text" placeholder='Enter New Item' value={NewItems} onChange={(e)=>setNewItems(e.target.value)} />
+      <button onClick={updateItem}>Update</button>
     </>
   )
 }
